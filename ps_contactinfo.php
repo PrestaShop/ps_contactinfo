@@ -41,14 +41,14 @@ class Ps_Contactinfo extends Module implements WidgetInterface
     {
         $this->name = 'ps_contactinfo';
         $this->author = 'PrestaShop';
-        $this->version = '3.3.3';
+        $this->version = '4.0.0';
 
         $this->bootstrap = true;
         parent::__construct();
 
         $this->displayName = $this->trans('Contact information', [], 'Modules.Contactinfo.Admin');
         $this->description = $this->trans('Let your customers know how to reach you, display contact information on your store.', [], 'Modules.Contactinfo.Admin');
-        $this->ps_versions_compliancy = ['min' => '1.7.2.0', 'max' => _PS_VERSION_];
+        $this->ps_versions_compliancy = ['min' => '8.2.0', 'max' => _PS_VERSION_];
     }
 
     public function install()
@@ -89,9 +89,6 @@ class Ps_Contactinfo extends Module implements WidgetInterface
     {
         $address = $this->context->shop->getAddress();
         $formattedAddress = AddressFormat::generateAddress($address, [], '<br />');
-
-        $is_state_multilang = !empty(State::$definition['multilang']);
-        $state_name = (new State($address->id_state))->name;
 
         $contact_infos = [
             'company' => Configuration::get('PS_SHOP_NAME'),
